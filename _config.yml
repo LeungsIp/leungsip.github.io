@@ -2,7 +2,7 @@
 #  網站基本資料（請改成你自己的）
 # ─────────────────────────────────────────────
 title: "LeungsIp"
-tagline: "在清澈的天空下，寫程式、做設計、記錄生活"
+tagline: "水光玻璃與復古未來金屬交會的個人空間 — 寫程式、做設計、記錄靈感"
 description: "LeungsIp 的個人網站：Blog 文章與作品集。"
 lang: zh-TW
 url: "https://leungsip.github.io"
@@ -34,9 +34,9 @@ defaults:
 
 # 作品集分類（key 對應作品 front matter 的 category）
 project_categories:
-  - { key: web,    label: "網站",   icon: globe }
-  - { key: app,    label: "App",    icon: smartphone }
-  - { key: design, label: "設計",   icon: palette }
+  - { key: web,    label: "網站",   icon: globe,      emoji: globe,   code: "WEB // 01" }
+  - { key: app,    label: "App",    icon: smartphone, emoji: mobile,  code: "APP // 02" }
+  - { key: design, label: "設計",   icon: palette,    emoji: palette, code: "DSN // 03" }
 
 # 主選單
 nav:

@@ -1,39 +1,49 @@
 ---
 title: 授權與致謝
-description: 本站使用的開源程式庫、字體與圖示，全部可免費商用。
+description: 本站使用的 Emoji、字體、圖示與開源程式庫全部可免費商用並自行託管。
 icon: sparkles
+emoji: sparkles
+spec: "LEGAL // CREDITS"
 prose: true
 permalink: /credits/
 sitemap: false
 ---
 
-本站所有第三方資源都是**自行託管**（不載入任何外部 CDN 或 Google Fonts），不會把訪客的 IP 傳給第三方。授權全文可從下方各表格的連結開啟。
+本站所有第三方資源皆為**100% 可免費商用開源授權**並**自行託管於本儲存庫**（不載入任何外部 CDN 或 Google Fonts，也不會擷取作業系統專有 Emoji 圖檔），不會向第三方伺服器傳送訪客資訊。所有授權條款全文可由下方連結直接開啟。
 
-## 字體
+## 可商用 3D Emoji
+
+| 素材庫 | 用途 | 授權 |
+| --- | --- | --- |
+| [Microsoft Fluent UI Emoji (3D)](https://github.com/microsoft/fluentui-emoji) | 主頁、標題、徽章與文章內立體 3D Emoji（WebP 自行託管） | [MIT License]({{ '/LICENSES/MIT-FluentEmoji.txt' | relative_url }}) |
+
+## 可商用字體
 
 | 字體 | 用途 | 授權 |
 | --- | --- | --- |
-| [Nunito](https://github.com/googlefonts/nunito) | 英文、數字 | [SIL Open Font License 1.1]({{ '/LICENSES/OFL-Nunito.txt' | relative_url }}) |
-| [Noto Sans TC](https://github.com/notofonts/noto-cjk) | 繁體中文 | [SIL Open Font License 1.1]({{ '/LICENSES/OFL-NotoSansTC.txt' | relative_url }}) |
+| [Orbitron](https://github.com/theleagueof/orbitron) | 復古未來幾何展示標題、機殼編號 | [SIL Open Font License 1.1]({{ '/LICENSES/OFL-Orbitron.txt' | relative_url }}) |
+| [Exo 2](https://github.com/NDISCOVER/Exo-2.0) | 未來感英文與數字內文／介面字體 | [SIL Open Font License 1.1]({{ '/LICENSES/OFL-Exo2.txt' | relative_url }}) |
+| [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) | 程式碼區塊、液晶狀態標籤與技術資訊 | [SIL Open Font License 1.1]({{ '/LICENSES/OFL-JetBrainsMono.txt' | relative_url }}) |
+| [Noto Sans TC](https://github.com/notofonts/noto-cjk) | 繁體中文可變字體 | [SIL Open Font License 1.1]({{ '/LICENSES/OFL-NotoSansTC.txt' | relative_url }}) |
 
-字型檔由 [Fontsource](https://fontsource.org)（MIT）打包，並依 unicode-range 切片，瀏覽器只會下載頁面用到的字。
+字型檔由 [Fontsource](https://fontsource.org)（MIT）打包並依 `unicode-range` 切片，瀏覽器僅下載頁面實際使用到的字元區塊。
 
-## 圖示
+## 可商用圖示（Icons）
 
 | 圖示庫 | 授權 |
 | --- | --- |
 | [Lucide](https://lucide.dev) | [ISC License]({{ '/LICENSES/ISC-Lucide.txt' | relative_url }}) |
 
-GitHub 連結刻意使用一般的「分支」圖示，不使用 GitHub 品牌商標，避免商標使用問題。
+GitHub 連結刻意使用一般分支圖示，不使用 GitHub 註冊商標，避免品牌商標規範爭議。
 
-## 程式庫
+## 開源程式庫
 
 | 程式庫 | 用途 | 授權 |
 | --- | --- | --- |
 | [Jekyll](https://jekyllrb.com) | 靜態網站產生器 | MIT |
 | jekyll-feed / jekyll-seo-tag / jekyll-sitemap | RSS、SEO、Sitemap | MIT |
-| [GLightbox](https://github.com/biati-digital/glightbox) | 作品圖片燈箱 | [MIT]({{ '/LICENSES/MIT-GLightbox.txt' | relative_url }}) |
+| [GLightbox](https://github.com/biati-digital/glightbox) | 作品圖片燈箱 | [MIT License]({{ '/LICENSES/MIT-GLightbox.txt' | relative_url }}) |
 
-## 圖片
+## 圖片素材
 
-主視覺與作品配圖為本站自行以 AI 生成的原創圖片，沒有使用第三方圖庫素材。
+主視覺背景與三張作品集插畫皆為本站自行以 AI 生成的原創素材，未包含任何第三方授權圖庫圖片或商標標誌。

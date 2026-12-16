@@ -2,11 +2,11 @@
 layout: home
 title: 主頁
 hero_title: "你好，我是 LeungsIp"
-hero_lead: "在清澈的天空下，寫程式、做設計、記錄生活。這裡收藏我的文章與作品。"
+hero_lead: "水光玻璃與復古未來金屬交會的個人空間。在澄澈天色下寫程式、做設計、記錄靈感。"
 ---
 <section class="section" aria-labelledby="latest-posts">
   <div class="section__head">
-    <h2 class="section__title" id="latest-posts">{% include icon.html name="notebook-pen" %}最新文章</h2>
+    <h2 class="section__title" id="latest-posts">{% include emoji.html name="memo" size=26 %}<span>最新文章</span></h2>
     <a class="link-more" id="home-all-posts" href="{{ '/blog/' | relative_url }}">全部文章 {% include icon.html name="arrow-right" %}</a>
   </div>
   <div class="card-grid">
@@ -18,7 +18,7 @@ hero_lead: "在清澈的天空下，寫程式、做設計、記錄生活。這�
 
 <section class="section" aria-labelledby="featured-projects">
   <div class="section__head">
-    <h2 class="section__title" id="featured-projects">{% include icon.html name="layout-grid" %}精選作品</h2>
+    <h2 class="section__title" id="featured-projects">{% include emoji.html name="optical-disk" size=26 %}<span>精選作品</span></h2>
     <a class="link-more" id="home-all-projects" href="{{ '/portfolio/' | relative_url }}">全部作品 {% include icon.html name="arrow-right" %}</a>
   </div>
   <div class="card-grid">
@@ -30,17 +30,26 @@ hero_lead: "在清澈的天空下，寫程式、做設計、記錄生活。這�
 </section>
 
 <section class="section" aria-labelledby="about-me">
-  <div class="about glass">
-    <div class="about__orb" aria-hidden="true">{% include icon.html name="leaf" %}</div>
-    <div class="about__text">
-      <h2 class="section__title" id="about-me">關於我</h2>
-      <p>這裡寫你的個人簡介：你是誰、在做什麼、喜歡什麼。可以在 <code>index.html</code> 裡直接修改這段文字。</p>
-      <ul class="tag-list">
-        <li class="tag tag--soft">網頁開發</li>
-        <li class="tag tag--soft">介面設計</li>
-        <li class="tag tag--soft">攝影</li>
-        <li class="tag tag--soft">寫作</li>
-      </ul>
+  <div class="about glass glass--chassis">
+    <div class="window-bar" aria-hidden="true">
+      <div class="window-bar__left">
+        <span class="window-dots"><i></i><i></i><i></i></span>
+        <span class="window-code">PROFILE // SYS.01</span>
+      </div>
+      <span class="lcd-pill"><span class="lcd-dot"></span>ACTIVE</span>
+    </div>
+    <div class="about__inner">
+      <div class="about__orb" aria-hidden="true">{% include emoji.html name="herb" size=42 %}</div>
+      <div class="about__text">
+        <h2 class="section__title section__title--plain" id="about-me">關於我</h2>
+        <p>這裡寫你的個人簡介：你是誰、在做什麼、喜歡什麼。可以在 <code>index.html</code> 裡直接修改這段文字。</p>
+        <ul class="tag-list">
+          <li class="tag tag--soft tag--emoji">{% include emoji.html name="globe" size=15 %}網頁開發</li>
+          <li class="tag tag--soft tag--emoji">{% include emoji.html name="palette" size=15 %}介面設計</li>
+          <li class="tag tag--soft tag--emoji">{% include emoji.html name="camera" size=15 %}攝影</li>
+          <li class="tag tag--soft tag--emoji">{% include emoji.html name="memo" size=15 %}寫作</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>

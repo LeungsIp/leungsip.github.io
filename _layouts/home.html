@@ -2,15 +2,25 @@
 layout: default
 ---
 <section class="hero">
-  <div class="hero__panel glass glass--strong">
-    <div class="hero__avatar" aria-hidden="true">
-      <span class="hero__avatar-glyph">{% include icon.html name="droplets" %}</span>
+  <div class="hero__panel glass glass--strong glass--chassis">
+    <div class="window-bar" aria-hidden="true">
+      <div class="window-bar__left">
+        <span class="window-dots"><i></i><i></i><i></i></span>
+        <span class="window-code">AERO-CHROME // PORTAL.SYS</span>
+      </div>
+      <span class="lcd-pill"><span class="lcd-dot"></span>STATUS: ONLINE</span>
     </div>
-    <h1 class="hero__title">{{ page.hero_title | default: site.title }}</h1>
-    <p class="hero__lead">{{ page.hero_lead | default: site.tagline }}</p>
-    <div class="hero__actions">
-      <a class="btn btn--aqua" id="hero-portfolio" href="{{ '/portfolio/' | relative_url }}">{% include icon.html name="layout-grid" %}<span>看看作品集</span></a>
-      <a class="btn btn--grass" id="hero-blog" href="{{ '/blog/' | relative_url }}">{% include icon.html name="notebook-pen" %}<span>讀讀 Blog</span></a>
+    <div class="hero__body">
+      <div class="hero__avatar" aria-hidden="true">
+        <span class="hero__avatar-glyph">{% include emoji.html name="optical-disk" size=48 loading="eager" %}</span>
+      </div>
+      <h1 class="hero__title">{{ page.hero_title | default: site.title }}</h1>
+      <p class="hero__lead">{{ page.hero_lead | default: site.tagline }}</p>
+      <div class="hero__actions">
+        <a class="btn btn--aqua" id="hero-portfolio" href="{{ '/portfolio/' | relative_url }}">{% include icon.html name="layout-grid" %}<span>看看作品集</span></a>
+        <a class="btn btn--grass" id="hero-blog" href="{{ '/blog/' | relative_url }}">{% include icon.html name="notebook-pen" %}<span>讀讀 Blog</span></a>
+        <a class="btn btn--chrome" id="hero-about" href="#about-me">{% include icon.html name="cpu" %}<span>關於我</span></a>
+      </div>
     </div>
   </div>
 </section>

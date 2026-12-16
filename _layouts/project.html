@@ -6,28 +6,38 @@ lightbox: true
 <div class="container">
   <a class="back-link" id="back-to-portfolio" href="{{ '/portfolio/' | relative_url }}">{% include icon.html name="arrow-left" %}回到作品集</a>
 
-  <article class="project glass">
-    <a class="project__media glightbox" href="{{ page.image | relative_url }}" data-title="{{ page.title }}" id="project-cover">
-      <img src="{{ page.image | relative_url }}" alt="{{ page.title }} 主圖" width="1152" height="864">
-    </a>
+  <article class="project glass glass--chassis">
+    <div class="window-bar" aria-hidden="true">
+      <div class="window-bar__left">
+        <span class="window-dots"><i></i><i></i><i></i></span>
+        <span class="window-code">{{ cat.code | default: "WORKS // SPEC" }}</span>
+      </div>
+      <span class="lcd-pill">{% if page.year %}BUILD {{ page.year }}{% else %}SPEC{% endif %}</span>
+    </div>
 
-    <div class="project__body">
-      <span class="project-card__badge project-card__badge--inline">{% include icon.html name=cat.icon %}{{ cat.label }}</span>
-      <h1 class="post__title">{{ page.title }}</h1>
-      <p class="project__summary">{{ page.summary | default: page.description }}</p>
+    <div class="project__grid">
+      <a class="project__media glightbox" href="{{ page.image | relative_url }}" data-title="{{ page.title }}" id="project-cover">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.title }} 主圖" width="1152" height="864">
+      </a>
 
-      <dl class="facts">
-        {%- if page.year %}<div><dt>年份</dt><dd>{{ page.year }}</dd></div>{% endif %}
-        {%- if page.role %}<div><dt>角色</dt><dd>{{ page.role }}</dd></div>{% endif %}
-        {%- if page.tech %}<div><dt>技術</dt><dd><ul class="tag-list">{% for t in page.tech %}<li class="tag tag--soft">{{ t }}</li>{% endfor %}</ul></dd></div>{% endif %}
-      </dl>
+      <div class="project__body">
+        <span class="project-card__badge project-card__badge--inline">{% include emoji.html name=cat.emoji size=16 %}{{ cat.label }}</span>
+        <h1 class="post__title">{{ page.title }}</h1>
+        <p class="project__summary">{{ page.summary | default: page.description }}</p>
 
-      {%- if page.link %}
-      <a class="btn btn--aqua" id="project-visit" href="{{ page.link }}" rel="noopener" target="_blank">{% include icon.html name="external-link" %}<span>前往專案</span></a>
-      {%- endif %}
+        <dl class="facts">
+          {%- if page.year %}<div><dt>年份</dt><dd class="facts__mono">{{ page.year }}</dd></div>{% endif %}
+          {%- if page.role %}<div><dt>角色</dt><dd>{{ page.role }}</dd></div>{% endif %}
+          {%- if page.tech %}<div><dt>技術</dt><dd><ul class="tag-list">{% for t in page.tech %}<li class="tag tag--soft">{{ t }}</li>{% endfor %}</ul></dd></div>{% endif %}
+        </dl>
 
-      <div class="prose">
-        {{ content }}
+        {%- if page.link %}
+        <a class="btn btn--aqua" id="project-visit" href="{{ page.link }}" rel="noopener" target="_blank">{% include icon.html name="external-link" %}<span>前往專案</span></a>
+        {%- endif %}
+
+        <div class="prose">
+          {{ content }}
+        </div>
       </div>
     </div>
   </article>

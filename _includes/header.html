@@ -1,8 +1,11 @@
 <header class="site-header">
-  <div class="toolbar glass">
+  <div class="toolbar metal-deck">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} 主頁">
-      <span class="brand__orb" aria-hidden="true"></span>
-      <span class="brand__name">{{ site.title }}</span>
+      <span class="brand__orb" aria-hidden="true">{% include icon.html name="orbit" %}</span>
+      <span class="brand__text">
+        <span class="brand__name">{{ site.title }}</span>
+        <span class="brand__spec">AERO // MTL</span>
+      </span>
     </a>
 
     <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">
@@ -24,7 +27,7 @@
         {%- endif %}
         <li>
           <a class="nav-pill{% if active %} is-active{% endif %}" id="nav-{{ item.icon }}" href="{{ item_url }}"{% if active %} aria-current="page"{% endif %}>
-            {% include icon.html name=item.icon %}<span>{{ item.title }}</span>
+            {% include icon.html name=item.icon %}<span>{{ item.title }}</span>{% if active %}<span class="nav-pill__led" aria-hidden="true"></span>{% endif %}
           </a>
         </li>
         {%- endfor %}

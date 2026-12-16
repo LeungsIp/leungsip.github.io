@@ -1,12 +1,22 @@
 <footer class="site-footer">
   <svg class="site-footer__wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,80 L0,80 Z"/>
+    <defs>
+      <linearGradient id="footer-metal-wave" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#35b5eb"/>
+        <stop offset="55%" stop-color="#1983c7"/>
+        <stop offset="100%" stop-color="#135d99"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#footer-metal-wave)" d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,80 L0,80 Z"/>
   </svg>
   <div class="site-footer__inner">
     <div class="site-footer__brand">
-      <span class="brand__orb brand__orb--sm" aria-hidden="true"></span>
+      <span class="brand__orb brand__orb--sm" aria-hidden="true">{% include icon.html name="orbit" %}</span>
       <div>
-        <strong>{{ site.title }}</strong>
+        <div class="site-footer__title-row">
+          <strong>{{ site.title }}</strong>
+          <span class="lcd-pill lcd-pill--dark">AERO-CHROME v2.0</span>
+        </div>
         <p>{{ site.tagline }}</p>
       </div>
     </div>
@@ -22,6 +32,6 @@
       <li><a href="{{ '/credits/' | relative_url }}" id="footer-credits">{% include icon.html name="sparkles" %}<span>授權與致謝</span></a></li>
     </ul>
 
-    <p class="site-footer__copy">&copy; {{ site.time | date: '%Y' }} {{ site.author.name }}. 保留所有權利。</p>
+    <p class="site-footer__copy">&copy; {{ site.time | date: '%Y' }} {{ site.author.name }}. 保留所有權利 · Built with MIT/OFL/ISC Open Assets.</p>
   </div>
 </footer>

@@ -1,20 +1,31 @@
 # leungsip.github.io
 
-Frutiger Aero 風格的個人網站，以 [Jekyll](https://jekyllrb.com) 建置，透過 GitHub Actions 自動部署到 GitHub Pages。
+類 **Frutiger Aero × 復古未來金屬（Aero-Chrome）** 風格的個人網站，以 [Jekyll](https://jekyllrb.com) 建置，透過 GitHub Actions 自動部署到 GitHub Pages。
 
 ## 目錄結構
 
 ```
-_config.yml          網站名稱、作者、選單、作品分類
+_config.yml          網站名稱、作者、選單、作品分類與規格代號
 _posts/              Blog 文章（檔名：YYYY-MM-DD-標題.md）
 _projects/           作品集項目
-_layouts/ _includes/ 版面與元件
-assets/css/main.css  Frutiger Aero 主題樣式
+_layouts/ _includes/ 版面與元件（含 icon.html 與 emoji.html）
+assets/css/main.css  Aero-Chrome 金屬玻璃主題樣式
 assets/js/main.js    手機選單、分類篩選等互動
-assets/fonts/        自行託管的字體（OFL）
+assets/emoji/        自行託管的 Microsoft Fluent UI 3D Emoji（MIT）
+assets/fonts/        自行託管的 SIL OFL 1.1 字體
 assets/vendor/       GLightbox（MIT）
 LICENSES/            第三方授權全文
 ```
+
+## 在文章與頁面插入可商用 3D Emoji
+
+為避免系統原生 Emoji 在商業情境下的版權疑慮，本站採用自行託管的 **Microsoft Fluent UI Emoji 3D (MIT)**：
+
+```liquid
+{% include emoji.html name="optical-disk" label="光碟" size=20 %}
+```
+
+已內建於 `assets/emoji/` 的名稱包含：`antenna`、`bubbles`、`camera`、`droplet`、`gear`、`globe`、`herb`、`memo`、`mobile`、`optical-disk`、`palette`、`rocket`、`sparkles`、`zap`。
 
 ## 新增 Blog 文章
 
@@ -60,13 +71,14 @@ bundle install
 bundle exec jekyll serve
 ```
 
-## 第三方資源與授權
+## 第三方可商用資源與授權
 
-| 資源 | 授權 |
-| --- | --- |
-| Jekyll、jekyll-feed、jekyll-seo-tag、jekyll-sitemap | MIT |
-| GLightbox | MIT |
-| Lucide 圖示 | ISC |
-| Nunito、Noto Sans TC 字體（經 Fontsource 打包） | SIL OFL 1.1 |
+| 資源 | 用途 | 授權 |
+| --- | --- | --- |
+| Jekyll、jekyll-feed、jekyll-seo-tag、jekyll-sitemap | 靜態建置與 SEO/RSS | MIT |
+| GLightbox | 作品集圖片燈箱 | MIT |
+| Microsoft Fluent UI Emoji (3D) | 立體 3D Emoji | MIT |
+| Lucide | 線條介面圖示 | ISC |
+| Orbitron、Exo 2、JetBrains Mono、Noto Sans TC | 展示標題、內文、程式碼與繁中字體 | SIL OFL 1.1 |
 
-所有資源都自行託管，不依賴外部 CDN。圖片為 AI 生成的原創素材。
+所有資源皆自行託管，不依賴外部 CDN。視覺插畫為 AI 生成的原創素材。

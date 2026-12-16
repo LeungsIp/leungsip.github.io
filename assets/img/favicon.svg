@@ -1,16 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <radialGradient id="b" cx="50%" cy="115%" r="95%">
-      <stop offset="0" stop-color="#6ff3ff"/>
-      <stop offset=".45" stop-color="#1ba7e2"/>
-      <stop offset="1" stop-color="#075a95"/>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".25" stop-color="#c4d6e5"/>
+      <stop offset=".52" stop-color="#768fa6"/>
+      <stop offset=".78" stop-color="#eaf4fc"/>
+      <stop offset="1" stop-color="#879eb3"/>
+    </linearGradient>
+    <radialGradient id="core" cx="50%" cy="112%" r="92%">
+      <stop offset="0" stop-color="#7df7ff"/>
+      <stop offset=".48" stop-color="#1ca7e3"/>
+      <stop offset="1" stop-color="#064f87"/>
     </radialGradient>
-    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
-      <stop offset="1" stop-color="#fff" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".06"/>
     </linearGradient>
   </defs>
-  <circle cx="32" cy="32" r="30" fill="url(#b)"/>
-  <path d="M32 16c6 8 10 13.5 10 18.5a10 10 0 0 1-20 0C22 29.5 26 24 32 16z" fill="#fff" fill-opacity=".92"/>
-  <ellipse cx="32" cy="17" rx="20" ry="12" fill="url(#h)"/>
+  <circle cx="32" cy="32" r="30.5" fill="url(#chrome)" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="32" cy="32" r="24.5" fill="url(#core)" stroke="#3e5f7a" stroke-width=".9"/>
+  <path d="M32 17c5.4 7.3 9 12.2 9 16.8a9 9 0 0 1-18 0c0-4.6 3.6-9.5 9-16.8z" fill="#ffffff" fill-opacity=".94"/>
+  <ellipse cx="32" cy="19" rx="16.5" ry="9.5" fill="url(#sheen)"/>
 </svg>

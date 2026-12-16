@@ -2,11 +2,24 @@
 layout: default
 ---
 <div class="container">
-  <header class="page-head glass">
-    {%- if page.icon %}<span class="page-head__icon">{% include icon.html name=page.icon %}</span>{% endif %}
-    <div>
-      <h1 class="page-head__title">{{ page.title }}</h1>
-      {%- if page.description %}<p class="page-head__lead">{{ page.description }}</p>{% endif %}
+  <header class="page-head glass glass--chassis">
+    <div class="window-bar" aria-hidden="true">
+      <div class="window-bar__left">
+        <span class="window-dots"><i></i><i></i><i></i></span>
+        <span class="window-code">{{ page.spec | default: "AERO // MODULE" }}</span>
+      </div>
+      <span class="lcd-pill"><span class="lcd-dot"></span>READY</span>
+    </div>
+    <div class="page-head__body">
+      {%- if page.emoji %}
+      <span class="page-head__icon" aria-hidden="true">{% include emoji.html name=page.emoji size=34 loading="eager" %}</span>
+      {%- elsif page.icon %}
+      <span class="page-head__icon" aria-hidden="true">{% include icon.html name=page.icon %}</span>
+      {%- endif %}
+      <div>
+        <h1 class="page-head__title">{{ page.title }}</h1>
+        {%- if page.description %}<p class="page-head__lead">{{ page.description }}</p>{% endif %}
+      </div>
     </div>
   </header>
 

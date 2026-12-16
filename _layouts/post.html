@@ -6,20 +6,30 @@ layout: default
 <div class="container container--narrow">
   <a class="back-link" id="back-to-blog" href="{{ '/blog/' | relative_url }}">{% include icon.html name="arrow-left" %}回到 Blog</a>
 
-  <article class="post glass" itemscope itemtype="https://schema.org/BlogPosting">
-    <header class="post__head">
-      <ul class="tag-list">
-        {%- for c in page.categories %}<li><a class="tag" href="{{ '/blog/' | relative_url }}#{{ c | uri_escape }}">{{ c }}</a></li>{% endfor -%}
-      </ul>
-      <h1 class="post__title" itemprop="headline">{{ page.title }}</h1>
-      <div class="post__meta">
-        <span class="meta-item">{% include icon.html name="calendar" %}<time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%Y 年 %-m 月 %-d 日" }}</time></span>
-        <span class="meta-item">{% include icon.html name="clock" %}約 {{ minutes }} 分鐘閱讀</span>
+  <article class="post glass glass--chassis" itemscope itemtype="https://schema.org/BlogPosting">
+    <div class="window-bar" aria-hidden="true">
+      <div class="window-bar__left">
+        <span class="window-dots"><i></i><i></i><i></i></span>
+        <span class="window-code">LOG // ENTRY</span>
       </div>
-    </header>
+      <span class="lcd-pill">{{ page.date | date: "%Y.%m.%d" }}</span>
+    </div>
 
-    <div class="prose" itemprop="articleBody">
-      {{ content }}
+    <div class="post__inner">
+      <header class="post__head">
+        <ul class="tag-list">
+          {%- for c in page.categories %}<li><a class="tag" href="{{ '/blog/' | relative_url }}#{{ c | uri_escape }}">{{ c }}</a></li>{% endfor -%}
+        </ul>
+        <h1 class="post__title" itemprop="headline">{{ page.title }}</h1>
+        <div class="post__meta lcd-bar">
+          <span class="meta-item">{% include icon.html name="calendar" %}<time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%Y 年 %-m 月 %-d 日" }}</time></span>
+          <span class="meta-item">{% include icon.html name="clock" %}約 {{ minutes }} 分鐘閱讀</span>
+        </div>
+      </header>
+
+      <div class="prose" itemprop="articleBody">
+        {{ content }}
+      </div>
     </div>
   </article>
 

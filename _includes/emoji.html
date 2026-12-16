@@ -1,0 +1,2 @@
+{%- comment -%} Microsoft Fluent UI Emoji 3D (MIT License). Usage: {% include emoji.html name="optical-disk" label="光碟" size=24 %} {%- endcomment -%}
+<img class="emoji{% if include.class %} {{ include.class }}{% endif %}" src="{{ '/assets/emoji/' | append: include.name | append: '.webp' | relative_url }}" alt="{{ include.label | default: '' }}" width="{{ include.size | default: 24 }}" height="{{ include.size | default: 24 }}" loading="{{ include.loading | default: 'lazy' }}" decoding="async"{% unless include.label %} aria-hidden="true"{% endunless %}>
