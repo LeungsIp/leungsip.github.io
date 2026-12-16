@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'zh-TW' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1aa3e0">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/img/hero.webp' | relative_url }}" as="image">
+  <link rel="stylesheet" href="{{ '/assets/fonts/fonts.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  {%- if page.lightbox or layout.lightbox %}
+  <link rel="stylesheet" href="{{ '/assets/vendor/glightbox/glightbox.min.css' | relative_url }}">
+  {%- endif %}
+</head>
+<body class="{% if page.layout == 'home' %}is-home{% else %}is-inner{% endif %}">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <div class="scenery" aria-hidden="true">
+    <div class="scenery__photo" style="background-image:url('{{ '/assets/img/hero.webp' | relative_url }}')"></div>
+    <div class="scenery__wash"></div>
+    <div class="bubbles">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  {% include header.html %}
+
+  <main id="main" class="site-main">
+    {{ content }}
+  </main>
+
+  {% include footer.html %}
+
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+  {%- if page.lightbox or layout.lightbox %}
+  <script src="{{ '/assets/vendor/glightbox/glightbox.min.js' | relative_url }}"></script>
+  <script>GLightbox({ selector: '.glightbox', touchNavigation: true, loop: true });</script>
+  {%- endif %}
+</body>
+</html>

@@ -1,34 +1,46 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>我的個人首頁</title>
-</head>
-<body>
+---
+layout: home
+title: 主頁
+hero_title: "你好，我是 LeungsIp"
+hero_lead: "在清澈的天空下，寫程式、做設計、記錄生活。這裡收藏我的文章與作品。"
+---
+<section class="section" aria-labelledby="latest-posts">
+  <div class="section__head">
+    <h2 class="section__title" id="latest-posts">{% include icon.html name="notebook-pen" %}最新文章</h2>
+    <a class="link-more" id="home-all-posts" href="{{ '/blog/' | relative_url }}">全部文章 {% include icon.html name="arrow-right" %}</a>
+  </div>
+  <div class="card-grid">
+    {%- for post in site.posts limit: 3 %}
+      {% include post-card.html post=post %}
+    {%- endfor %}
+  </div>
+</section>
 
-<h1>你好，我是某某某</h1>
-<p>一名專注於全端開發 / 設計 / 寫作的獨立創造者</p>
+<section class="section" aria-labelledby="featured-projects">
+  <div class="section__head">
+    <h2 class="section__title" id="featured-projects">{% include icon.html name="layout-grid" %}精選作品</h2>
+    <a class="link-more" id="home-all-projects" href="{{ '/portfolio/' | relative_url }}">全部作品 {% include icon.html name="arrow-right" %}</a>
+  </div>
+  <div class="card-grid">
+    {%- assign featured = site.projects | where: "featured", true | sort: "order" %}
+    {%- for p in featured limit: 3 %}
+      {% include project-card.html project=p %}
+    {%- endfor %}
+  </div>
+</section>
 
-<p><a href="#about">關於我</a> | <a href="#projects">個人作品</a> | <a href="#contact">聯絡方式</a></p>
-
-<hr>
-
-<h2 id="about">關於我</h2>
-<p>這裡寫你的個人簡介。</p>
-
-<h2 id="projects">個人作品</h2>
-<ul>
-<li><b>專案名稱 A</b>：使用 HTML/CSS 打造的網站專案描述。</li>
-<li><b>專案名稱 B</b>：行動端優先的應用程式設計，專注於解決使用者在特定情境下的痛點。</li>
-<li><b>專案名稱 C</b>：開源的自動化腳本工具，成功幫團隊提升了接近 40% 的日常工作效率。</li>
-</ul>
-
-<h2 id="contact">聯絡方式</h2>
-<p>請在這裡填寫你的 Email 或其他聯絡方式。</p>
-
-<hr>
-<p>&copy; 2026 我的名字. 保留所有權利。</p>
-
-</body>
-</html>
+<section class="section" aria-labelledby="about-me">
+  <div class="about glass">
+    <div class="about__orb" aria-hidden="true">{% include icon.html name="leaf" %}</div>
+    <div class="about__text">
+      <h2 class="section__title" id="about-me">關於我</h2>
+      <p>這裡寫你的個人簡介：你是誰、在做什麼、喜歡什麼。可以在 <code>index.html</code> 裡直接修改這段文字。</p>
+      <ul class="tag-list">
+        <li class="tag tag--soft">網頁開發</li>
+        <li class="tag tag--soft">介面設計</li>
+        <li class="tag tag--soft">攝影</li>
+        <li class="tag tag--soft">寫作</li>
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,68 @@
+# ─────────────────────────────────────────────
+#  網站基本資料（請改成你自己的）
+# ─────────────────────────────────────────────
+title: "LeungsIp"
+tagline: "在清澈的天空下，寫程式、做設計、記錄生活"
+description: "LeungsIp 的個人網站：Blog 文章與作品集。"
+lang: zh-TW
+url: "https://leungsip.github.io"
+baseurl: ""
+
+author:
+  name: "LeungsIp"
+  email: "hello@example.com"   # ← 改成你的 Email
+  github: "LeungsIp"
+
+# ─────────────────────────────────────────────
+#  內容設定
+# ─────────────────────────────────────────────
+timezone: Asia/Hong_Kong
+permalink: /blog/:year/:month/:day/:title/
+
+collections:
+  projects:
+    output: true
+    permalink: /portfolio/:name/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+  - scope: { path: "" }
+    values: { layout: page }
+
+# 作品集分類（key 對應作品 front matter 的 category）
+project_categories:
+  - { key: web,    label: "網站",   icon: globe }
+  - { key: app,    label: "App",    icon: smartphone }
+  - { key: design, label: "設計",   icon: palette }
+
+# 主選單
+nav:
+  - { title: "主頁",   url: "/",          icon: house }
+  - { title: "Blog",   url: "/blog/",     icon: notebook-pen }
+  - { title: "作品集", url: "/portfolio/", icon: layout-grid }
+
+# ─────────────────────────────────────────────
+#  建置設定
+# ─────────────────────────────────────────────
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - node_modules

@@ -1,0 +1,27 @@
+<footer class="site-footer">
+  <svg class="site-footer__wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,80 L0,80 Z"/>
+  </svg>
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <span class="brand__orb brand__orb--sm" aria-hidden="true"></span>
+      <div>
+        <strong>{{ site.title }}</strong>
+        <p>{{ site.tagline }}</p>
+      </div>
+    </div>
+
+    <ul class="site-footer__links">
+      {%- if site.author.email %}
+      <li><a href="mailto:{{ site.author.email }}" id="footer-mail">{% include icon.html name="mail" %}<span>Email</span></a></li>
+      {%- endif %}
+      {%- if site.author.github %}
+      <li><a href="https://github.com/{{ site.author.github }}" id="footer-github" rel="me noopener">{% include icon.html name="git-branch" %}<span>GitHub</span></a></li>
+      {%- endif %}
+      <li><a href="{{ '/feed.xml' | relative_url }}" id="footer-rss">{% include icon.html name="rss" %}<span>RSS</span></a></li>
+      <li><a href="{{ '/credits/' | relative_url }}" id="footer-credits">{% include icon.html name="sparkles" %}<span>授權與致謝</span></a></li>
+    </ul>
+
+    <p class="site-footer__copy">&copy; {{ site.time | date: '%Y' }} {{ site.author.name }}. 保留所有權利。</p>
+  </div>
+</footer>

@@ -1,0 +1,17 @@
+{%- assign p = include.project -%}
+{%- assign cat = site.project_categories | where: "key", p.category | first -%}
+<article class="project-card glass glass--hover" data-category="{{ p.category }}">
+  <a class="project-card__link" href="{{ p.url | relative_url }}" id="project-{{ p.slug }}">
+    <figure class="project-card__media">
+      <img src="{{ p.image | relative_url }}" alt="{{ p.title }} 預覽圖" loading="lazy" width="1152" height="864">
+      <span class="project-card__badge">{% include icon.html name=cat.icon %}{{ cat.label }}</span>
+    </figure>
+    <div class="project-card__body">
+      <h3 class="project-card__title">{{ p.title }}</h3>
+      <p class="project-card__summary">{{ p.summary | default: p.description }}</p>
+      <ul class="tag-list">
+        {%- for t in p.tech %}<li class="tag tag--soft">{{ t }}</li>{% endfor -%}
+      </ul>
+    </div>
+  </a>
+</article>

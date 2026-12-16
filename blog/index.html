@@ -1,0 +1,19 @@
+---
+title: Blog
+description: 關於技術、設計與日常的筆記。
+icon: notebook-pen
+---
+{%- assign cats = site.categories | sort -%}
+<div class="filter-bar glass" role="toolbar" aria-label="依分類篩選文章" data-filter-group="posts">
+  <button class="chip is-active" type="button" data-filter="all" id="filter-post-all" aria-pressed="true">全部 <span class="chip__count">{{ site.posts.size }}</span></button>
+  {%- for c in cats %}
+  <button class="chip" type="button" data-filter="{{ c[0] }}" id="filter-post-{{ forloop.index }}" aria-pressed="false">{% include icon.html name="tag" %}{{ c[0] }} <span class="chip__count">{{ c[1].size }}</span></button>
+  {%- endfor %}
+</div>
+
+<div class="card-grid card-grid--list" data-filter-target="posts">
+  {%- for post in site.posts %}
+    {% include post-card.html post=post %}
+  {%- endfor %}
+</div>
+<p class="empty-state glass" hidden>這個分類暫時沒有文章。</p>
