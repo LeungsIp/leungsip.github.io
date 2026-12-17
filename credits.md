@@ -44,6 +44,6 @@ GitHub 連結刻意使用一般分支圖示，不使用 GitHub 註冊商標，�
 | jekyll-feed / jekyll-seo-tag / jekyll-sitemap | RSS、SEO、Sitemap | MIT |
 | [GLightbox](https://github.com/biati-digital/glightbox) | 作品圖片燈箱 | [MIT License]({{ '/LICENSES/MIT-GLightbox.txt' | relative_url }}) |
 
-## 圖片素材
+## 圖片與音效素材
 
-主視覺背景與三張作品集插畫皆為本站自行以 AI 生成的原創素材，未包含任何第三方授權圖庫圖片或商標標誌。
+主視覺背景、作品集插畫與 Arcade 機台封面皆為本站自行以 AI 生成的原創素材，未包含任何第三方授權圖庫圖片或品牌註冊商標；Arcade 專區的提示與遊戲音效全部透過瀏覽器原生 Web Audio API 即時合成，未使用外部音訊檔案。

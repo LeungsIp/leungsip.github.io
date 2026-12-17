@@ -1,0 +1,124 @@
+---
+layout: default
+arcade: true
+---
+{%- assign cat = site.arcade_categories | where: "key", page.category | first -%}
+{%- assign engine = page.engine | default: "builtin" -%}
+<div class="container">
+  <a class="back-link" id="back-to-arcade" href="{{ '/arcade/' | relative_url }}">{% include icon.html name="arrow-left" %}回到 Arcade 大廳</a>
+
+  <article class="cabinet glass glass--strong glass--chassis" id="arcade-cabinet" data-engine="{{ engine }}">
+    <div class="window-bar window-bar--xbla">
+      <div class="window-bar__left">
+        <span class="ring-of-light" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="window-code">{{ page.code | default: "XBLA // CAB" }}</span>
+        <span class="window-title-sep" aria-hidden="true">·</span>
+        <span class="cabinet__bar-title">{{ page.title }}</span>
+      </div>
+      <div class="cabinet__toolbar">
+        <span class="lcd-pill lcd-pill--dark" id="cabinet-hud">READY</span>
+        <button class="cab-btn" id="cabinet-mute" type="button" aria-label="切換音效" aria-pressed="false" title="切換音效">
+          <span class="cab-btn__sound-on">{% include icon.html name="volume-2" %}</span>
+          <span class="cab-btn__sound-off">{% include icon.html name="volume-x" %}</span>
+        </button>
+        <button class="cab-btn" id="cabinet-reset" type="button" aria-label="重開 / 重置" title="重開 / 重置">
+          {% include icon.html name="rotate-ccw" %}
+        </button>
+        <button class="cab-btn" id="cabinet-fullscreen" type="button" aria-label="切換全螢幕" aria-pressed="false" title="切換全螢幕">
+          <span class="cab-btn__max">{% include icon.html name="maximize-2" %}</span>
+          <span class="cab-btn__min">{% include icon.html name="minimize-2" %}</span>
+        </button>
+      </div>
+    </div>
+
+    {%- if engine == "iframe" %}
+    <div class="cabinet__frame-wrap">
+      <iframe class="cabinet__iframe" src="{{ page.embed_url }}" title="{{ page.title }}" allowfullscreen loading="lazy"></iframe>
+    </div>
+    {%- elsif engine == "external" %}
+    <div class="cabinet__external">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.title }} 封面" width="1152" height="864">
+      <div class="cabinet__external-overlay">
+        <a class="btn btn--grass" id="cabinet-external-launch" href="{{ page.embed_url }}" target="_blank" rel="noopener">
+          {% include icon.html name="external-link" %}<span>開啟外部互動作品</span>
+        </a>
+      </div>
+    </div>
+    {%- else %}
+    <div class="cabinet__screen" id="arcade-stage" data-module="{{ page.module | default: page.slug }}" data-slug="{{ page.slug }}"></div>
+    {%- endif %}
+
+    <div class="cabinet__controls-slot" id="cabinet-controls-slot" hidden></div>
+
+    <div class="cabinet__details">
+      <div class="cabinet__header-info">
+        <div class="cabinet__badges">
+          <span class="project-card__badge project-card__badge--inline">{% include emoji.html name=cat.emoji size=16 %}{{ cat.label }}</span>
+          <span class="lcd-pill" data-arcade-best="{{ page.slug }}">BEST: --</span>
+        </div>
+        <h1 class="cabinet__title">{{ page.title }}</h1>
+        <p class="cabinet__summary">{{ page.summary | default: page.description }}</p>
+      </div>
+
+      <div class="cabinet__meta-grid">
+        <section class="cabinet__panel" aria-label="操作方式">
+          <h2>{% include icon.html name="keyboard" %}操作方式</h2>
+          <ul class="controls-list">
+            {%- if page.controls_detail %}
+              {%- for c in page.controls_detail %}
+              <li><kbd>{{ c.key }}</kbd><span>{{ c.desc }}</span></li>
+              {%- endfor %}
+            {%- elsif page.controls %}
+              {%- for c in page.controls %}
+              <li><kbd>{{ c }}</kbd></li>
+              {%- endfor %}
+            {%- endif %}
+          </ul>
+        </section>
+
+        <section class="cabinet__panel" aria-label="本機成就">
+          <h2>{% include icon.html name="trophy" %}本機成就（{{ page.points | default: 100 }} AP）</h2>
+          <ul class="ach-list">
+            {%- for ach in page.achievements %}
+            <li class="ach-item" data-ach-id="{{ ach.id }}">
+              <span class="ring-of-light ring-of-light--sm" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <div class="ach-item__body">
+                <div class="ach-item__top">
+                  <strong>{{ ach.title }}</strong>
+                  <span class="ach-item__ap">+{{ ach.points | default: 50 }} AP</span>
+                </div>
+                <p>{{ ach.desc }}</p>
+              </div>
+              <span class="ach-item__status">未解鎖</span>
+            </li>
+            {%- endfor %}
+          </ul>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  {%- assign body_trimmed = content | strip -%}
+  {%- if body_trimmed != "" %}
+  <article class="prose glass cabinet__prose">
+    {{ content }}
+  </article>
+  {%- endif %}
+
+  {%- assign others = site.arcade | sort: "order" -%}
+  {%- if others.size > 1 %}
+  <section class="section" aria-labelledby="other-cabinets">
+    <div class="section__head">
+      <h2 class="section__title" id="other-cabinets">{% include emoji.html name="gamepad" size=24 %}<span>切換其他機台</span></h2>
+      <a class="link-more" href="{{ '/arcade/' | relative_url }}">返回大廳 {% include icon.html name="arrow-right" %}</a>
+    </div>
+    <div class="card-grid">
+      {%- for other in others %}
+        {%- unless other.slug == page.slug %}
+          {% include arcade-card.html item=other %}
+        {%- endunless %}
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+</div>

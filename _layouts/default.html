@@ -10,6 +10,9 @@
   <link rel="preload" href="{{ '/assets/img/hero.webp' | relative_url }}" as="image">
   <link rel="stylesheet" href="{{ '/assets/fonts/fonts.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  {%- if page.arcade or layout.arcade %}
+  <link rel="stylesheet" href="{{ '/assets/css/arcade.css' | relative_url }}">
+  {%- endif %}
   {%- if page.lightbox or layout.lightbox %}
   <link rel="stylesheet" href="{{ '/assets/vendor/glightbox/glightbox.min.css' | relative_url }}">
   {%- endif %}
@@ -35,6 +38,9 @@
   {% include footer.html %}
 
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+  {%- if page.arcade or layout.arcade %}
+  <script src="{{ '/assets/js/arcade.js' | relative_url }}" defer></script>
+  {%- endif %}
   {%- if page.lightbox or layout.lightbox %}
   <script src="{{ '/assets/vendor/glightbox/glightbox.min.js' | relative_url }}"></script>
   <script>GLightbox({ selector: '.glightbox', touchNavigation: true, loop: true });</script>

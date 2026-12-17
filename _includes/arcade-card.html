@@ -1,0 +1,31 @@
+{%- assign a = include.item -%}
+{%- assign cat = site.arcade_categories | where: "key", a.category | first -%}
+<article class="arcade-card glass glass--hover" data-category="{{ a.category }}">
+  <a class="arcade-card__link" href="{{ a.url | relative_url }}" id="arcade-{{ a.slug }}">
+    <div class="arcade-card__spine" aria-hidden="true">
+      <span class="arcade-card__spine-left">
+        <span class="ring-dot"></span>
+        <span class="window-code">{{ a.code | default: cat.code }}</span>
+      </span>
+      <span class="arcade-card__ap">{{ a.points | default: 100 }} AP</span>
+    </div>
+    <figure class="arcade-card__media">
+      <img src="{{ a.image | relative_url }}" alt="{{ a.title }} 封面圖" loading="lazy" width="1152" height="864">
+      <span class="arcade-card__badge">{% include emoji.html name=cat.emoji size=16 %}{{ cat.label }}</span>
+      <span class="arcade-card__best" data-arcade-best="{{ a.slug }}">READY</span>
+    </figure>
+    <div class="arcade-card__body">
+      <h3 class="arcade-card__title">{{ a.title }}</h3>
+      <p class="arcade-card__summary">{{ a.summary | default: a.description }}</p>
+      {%- if a.controls %}
+      <ul class="tag-list">
+        {%- for ctrl in a.controls %}<li class="tag tag--soft">{{ ctrl }}</li>{% endfor -%}
+      </ul>
+      {%- endif %}
+      <div class="arcade-card__cta">
+        <span>啟動機台 PLAY</span>
+        {% include icon.html name="play" %}
+      </div>
+    </div>
+  </a>
+</article>

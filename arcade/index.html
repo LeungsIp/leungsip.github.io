@@ -1,0 +1,146 @@
+---
+layout: default
+title: "Arcade 互動街機艙"
+description: "致敬 Xbox Live Arcade 的線上街機與互動式展示大廳，收錄可直接在瀏覽器遊玩的小遊戲與聲光實驗作品。"
+arcade: true
+---
+{%- assign arcades = site.arcade | sort: "order" -%}
+{%- assign total_ap = 0 -%}
+{%- assign total_ach = 0 -%}
+{%- for a in arcades -%}
+  {%- for ach in a.achievements -%}
+    {%- assign pts = ach.points | default: 50 -%}
+    {%- assign total_ap = total_ap | plus: pts -%}
+    {%- assign total_ach = total_ach | plus: 1 -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign spotlight = arcades | where: "featured", true | first | default: arcades.first -%}
+
+<div class="container">
+  <!-- XBLA Gamer-Card 玩家狀態主控台 -->
+  <section class="arcade-gamerbar glass glass--strong glass--chassis" aria-label="玩家街機檔案與成就狀態">
+    <div class="window-bar window-bar--xbla">
+      <div class="window-bar__left">
+        <span class="ring-of-light" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="window-code">AERO LIVE ARCADE // DECK.360</span>
+      </div>
+      <button class="lcd-btn" id="arcade-sfx-toggle" type="button" aria-pressed="false">
+        {% include icon.html name="volume-2" %}<span>音效: 開</span>
+      </button>
+    </div>
+
+    <div class="arcade-gamerbar__body">
+      <div class="arcade-gamerbar__profile">
+        <div class="arcade-gamerbar__avatar" aria-hidden="true">
+          {% include emoji.html name="joystick" size=44 loading="eager" %}
+        </div>
+        <div>
+          <h1 class="arcade-gamerbar__title">Arcade 互動街機艙</h1>
+          <p class="arcade-gamerbar__lead">致敬千禧年主機 Live Arcade 大廳的互動空間：不用安裝即可在瀏覽器試玩原創街機小遊戲與聲光實驗，並即時累計本機成就點數。</p>
+        </div>
+      </div>
+
+      <div class="arcade-gamerbar__stats">
+        <div class="gamer-stat">
+          {% include emoji.html name="trophy" size=28 loading="eager" %}
+          <div>
+            <small>ARCADE POINTS</small>
+            <strong id="arcade-ap-total" data-arcade-ap data-arcade-ap-max="{{ total_ap }}">0 / {{ total_ap }} AP</strong>
+          </div>
+        </div>
+        <button class="gamer-stat gamer-stat--btn" id="arcade-ach-toggle" type="button" aria-expanded="false" aria-controls="arcade-ach-drawer">
+          {% include icon.html name="award" %}
+          <div>
+            <small>ACHIEVEMENTS</small>
+            <strong><span id="arcade-ach-count" data-arcade-ach-count>0</span> / {{ total_ach }} 已解鎖</strong>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- 成就總覽抽屜 -->
+    <div class="arcade-ach-drawer" id="arcade-ach-drawer" hidden>
+      <div class="arcade-ach-drawer__head">
+        <h2>{% include icon.html name="trophy" %}本機成就總覽（{{ total_ach }} 項）</h2>
+        <button class="btn btn--chrome btn--sm" id="arcade-reset-data" type="button">
+          {% include icon.html name="rotate-ccw" %}<span>重置紀錄</span>
+        </button>
+      </div>
+      <div class="ach-grid">
+        {%- for a in arcades %}
+          {%- for ach in a.achievements %}
+          <div class="ach-item" data-ach-id="{{ ach.id }}">
+            <span class="ring-of-light ring-of-light--sm" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <div class="ach-item__body">
+              <div class="ach-item__top">
+                <strong>{{ ach.title }}</strong>
+                <span class="ach-item__ap">+{{ ach.points | default: 50 }} AP</span>
+              </div>
+              <p>{{ ach.desc }}</p>
+              <div class="ach-item__foot">
+                <span class="ach-item__game">{{ a.title }}</span>
+                <span class="ach-item__status">未解鎖</span>
+              </div>
+            </div>
+          </div>
+          {%- endfor %}
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 主打機台快速啟動橫幅 -->
+  {%- if spotlight %}
+  {%- assign spot_cat = site.arcade_categories | where: "key", spotlight.category | first -%}
+  <section class="arcade-spotlight glass glass--chassis" aria-label="主打街機推薦">
+    <div class="window-bar" aria-hidden="true">
+      <div class="window-bar__left">
+        <span class="window-dots"><i></i><i></i><i></i></span>
+        <span class="window-code">FEATURED CABINET // {{ spotlight.code }}</span>
+      </div>
+      <span class="lcd-pill"><span class="lcd-dot"></span>HOT PICK</span>
+    </div>
+    <div class="arcade-spotlight__grid">
+      <a class="arcade-spotlight__media" href="{{ spotlight.url | relative_url }}" aria-label="前往 {{ spotlight.title }}">
+        <img src="{{ spotlight.image | relative_url }}" alt="{{ spotlight.title }} 主圖" width="1152" height="864" loading="eager">
+      </a>
+      <div class="arcade-spotlight__body">
+        <span class="project-card__badge project-card__badge--inline">{% include emoji.html name=spot_cat.emoji size=16 %}{{ spot_cat.label }}</span>
+        <h2>{{ spotlight.title }}</h2>
+        <p>{{ spotlight.summary | default: spotlight.description }}</p>
+        {%- if spotlight.controls %}
+        <ul class="tag-list">
+          {%- for ctrl in spotlight.controls %}<li class="tag tag--soft">{{ ctrl }}</li>{% endfor -%}
+        </ul>
+        {%- endif %}
+        <div class="arcade-spotlight__actions">
+          <a class="btn btn--grass" id="arcade-spotlight-play" href="{{ spotlight.url | relative_url }}">
+            {% include icon.html name="play" %}<span>立即投幣啟動</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  {%- endif %}
+
+  <!-- XBLA 弧形金屬刀鋒分類頁籤 -->
+  <div class="arcade-blades glass" role="toolbar" aria-label="依類型篩選機台" data-filter-group="arcade">
+    <button class="chip blade-tab is-active" type="button" data-filter="all" id="filter-arcade-all" aria-pressed="true">
+      {% include icon.html name="layers" %}<span>全部機台</span><span class="chip__count">{{ arcades.size }}</span>
+    </button>
+    {%- for c in site.arcade_categories %}
+    {%- assign n = arcades | where: "category", c.key | size %}
+    <button class="chip blade-tab" type="button" data-filter="{{ c.key }}" id="filter-arcade-{{ c.key }}" aria-pressed="false">
+      {% include icon.html name=c.icon %}<span>{{ c.label }}</span><span class="chip__count">{{ n }}</span>
+    </button>
+    {%- endfor %}
+  </div>
+
+  <!-- 機台卡帶網格 -->
+  <div class="card-grid" data-filter-target="arcade">
+    {%- for a in arcades %}
+      {% include arcade-card.html item=a %}
+    {%- endfor %}
+  </div>
+  <p class="empty-state glass" hidden>這個分類暫時沒有機台作品。</p>
+</div>

@@ -3,6 +3,7 @@ layout: home
 title: 主頁
 hero_title: "你好，我是 LeungsIp"
 hero_lead: "偏好復古未來風格，盡力去寫程式、做設計、記錄靈感。"
+arcade: true
 ---
 <section class="section" aria-labelledby="latest-posts">
   <div class="section__head">
@@ -25,6 +26,19 @@ hero_lead: "偏好復古未來風格，盡力去寫程式、做設計、記錄�
     {%- assign featured = site.projects | where: "featured", true | sort: "order" %}
     {%- for p in featured limit: 3 %}
       {% include project-card.html project=p %}
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="featured-arcade">
+  <div class="section__head">
+    <h2 class="section__title" id="featured-arcade">{% include emoji.html name="joystick" size=26 %}<span>Arcade 互動街機艙</span></h2>
+    <a class="link-more" id="home-all-arcade" href="{{ '/arcade/' | relative_url }}">進入 Arcade 機台大廳 {% include icon.html name="arrow-right" %}</a>
+  </div>
+  <div class="card-grid">
+    {%- assign arcades = site.arcade | sort: "order" %}
+    {%- for a in arcades limit: 3 %}
+      {% include arcade-card.html item=a %}
     {%- endfor %}
   </div>
 </section>

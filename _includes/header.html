@@ -24,6 +24,7 @@
           {%- if active == item.url %}{% assign active = true %}{% else %}{% assign active = false %}{% endif %}
           {%- if item.url == '/blog/' and page.collection == 'posts' %}{% assign active = true %}{% endif %}
           {%- if item.url == '/portfolio/' and page.collection == 'projects' %}{% assign active = true %}{% endif %}
+          {%- if item.url == '/arcade/' and page.collection == 'arcade' %}{% assign active = true %}{% endif %}
         {%- endif %}
         <li>
           <a class="nav-pill{% if active %} is-active{% endif %}" id="nav-{{ item.icon }}" href="{{ item_url }}"{% if active %} aria-current="page"{% endif %}>

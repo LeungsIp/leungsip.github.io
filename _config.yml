@@ -23,12 +23,17 @@ collections:
   projects:
     output: true
     permalink: /portfolio/:name/
+  arcade:
+    output: true
+    permalink: /arcade/:name/
 
 defaults:
   - scope: { path: "", type: posts }
     values: { layout: post }
   - scope: { path: "", type: projects }
     values: { layout: project }
+  - scope: { path: "", type: arcade }
+    values: { layout: arcade }
   - scope: { path: "" }
     values: { layout: page }
 
@@ -38,11 +43,17 @@ project_categories:
   - { key: app,    label: "App",    icon: smartphone, emoji: mobile,  code: "APP // 02" }
   - { key: design, label: "設計",   icon: palette,    emoji: palette, code: "DSN // 03" }
 
+# Arcade 街機與互動展示分類
+arcade_categories:
+  - { key: game,        label: "街機遊戲", icon: gamepad-2,          emoji: gamepad,      code: "XBLA // GAME" }
+  - { key: interactive, label: "互動展示", icon: sliders-horizontal, emoji: crystal-ball, code: "XBLA // LAB" }
+
 # 主選單
 nav:
   - { title: "主頁",   url: "/",          icon: house }
   - { title: "Blog",   url: "/blog/",     icon: notebook-pen }
   - { title: "作品集", url: "/portfolio/", icon: layout-grid }
+  - { title: "Arcade", url: "/arcade/",    icon: gamepad-2 }
 
 # ─────────────────────────────────────────────
 #  建置設定
