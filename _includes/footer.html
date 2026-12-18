@@ -25,8 +25,15 @@
       {%- if site.author.email %}
       <li><a href="mailto:{{ site.author.email }}" id="footer-mail">{% include icon.html name="mail" %}<span>Email</span></a></li>
       {%- endif %}
-      {%- if site.author.github %}
-      <li><a href="https://github.com/{{ site.author.github }}" id="footer-github" rel="me noopener">{% include icon.html name="git-branch" %}<span>GitHub</span></a></li>
+      {%- assign gh_url = site.author.github_url -%}
+      {%- if gh_url == nil and site.author.github -%}
+        {%- assign gh_url = 'https://github.com/' | append: site.author.github -%}
+      {%- endif -%}
+      {%- if gh_url %}
+      <li><a href="{{ gh_url }}" id="footer-github" target="_blank" rel="me noopener">{% include icon.html name="git-branch" %}<span>GitHub</span></a></li>
+      {%- endif %}
+      {%- if site.author.linkedin_url %}
+      <li><a href="{{ site.author.linkedin_url }}" id="footer-linkedin" target="_blank" rel="me noopener">{% include icon.html name="briefcase-business" %}<span>LinkedIn</span></a></li>
       {%- endif %}
       <li><a href="{{ '/feed.xml' | relative_url }}" id="footer-rss">{% include icon.html name="rss" %}<span>RSS</span></a></li>
       <li><a href="{{ '/credits/' | relative_url }}" id="footer-credits">{% include icon.html name="sparkles" %}<span>授權與致謝</span></a></li>

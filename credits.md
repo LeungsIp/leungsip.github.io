@@ -34,7 +34,7 @@ sitemap: false
 | --- | --- |
 | [Lucide](https://lucide.dev) | [ISC License]({{ '/LICENSES/ISC-Lucide.txt' | relative_url }}) |
 
-GitHub 連結刻意使用一般分支圖示，不使用 GitHub 註冊商標，避免品牌商標規範爭議。
+GitHub 與 LinkedIn 社群連結刻意使用一般分支（`git-branch`）與公事包（`briefcase-business`）通用圖示，不使用第三方品牌註冊商標，避免品牌商標規範爭議。
 
 ## 開源程式庫
 

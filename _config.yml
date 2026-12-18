@@ -12,6 +12,15 @@ author:
   name: "LeungsIp"
   email: "hello@example.com"   # ← 改成你的 Email
   github: "LeungsIp"
+  github_url: "https://github.com/LeungsIp"
+  linkedin: "leungsip"
+  linkedin_url: "https://www.linkedin.com/in/leungsip/"
+
+social:
+  name: "LeungsIp"
+  links:
+    - https://github.com/LeungsIp
+    - https://www.linkedin.com/in/leungsip/
 
 # ─────────────────────────────────────────────
 #  內容設定

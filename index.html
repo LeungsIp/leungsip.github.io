@@ -64,6 +64,18 @@ arcade: true
           <li class="tag tag--soft tag--emoji">{% include emoji.html name="camera" size=15 %}攝影</li>
           <li class="tag tag--soft tag--emoji">{% include emoji.html name="memo" size=15 %}寫作</li>
         </ul>
+        <div class="about__links">
+          {%- assign gh_url = site.author.github_url -%}
+          {%- if gh_url == nil and site.author.github -%}
+            {%- assign gh_url = 'https://github.com/' | append: site.author.github -%}
+          {%- endif -%}
+          {%- if gh_url %}
+          <a class="btn btn--chrome" id="about-github" href="{{ gh_url }}" target="_blank" rel="me noopener">{% include icon.html name="git-branch" %}<span>GitHub</span></a>
+          {%- endif %}
+          {%- if site.author.linkedin_url %}
+          <a class="btn btn--chrome" id="about-linkedin" href="{{ site.author.linkedin_url }}" target="_blank" rel="me noopener">{% include icon.html name="briefcase-business" %}<span>LinkedIn</span></a>
+          {%- endif %}
+        </div>
       </div>
     </div>
   </div>
