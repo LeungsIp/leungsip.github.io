@@ -423,6 +423,42 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -0.01em; }
 .about__orb { width: 88px; height: 88px; }
 .about__orb .emoji { position: relative; z-index: 1; }
 
+.brand__icon {
+  width: 44px;
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(8, 52, 95, .26));
+  transition: transform .25s var(--ease), filter .25s;
+}
+.brand:hover .brand__icon {
+  transform: translateY(-1px) scale(1.04);
+  filter: drop-shadow(0 5px 10px rgba(0, 110, 185, .36));
+}
+.brand__icon--footer {
+  width: 48px;
+  filter: drop-shadow(0 4px 10px rgba(0, 15, 35, .45)) drop-shadow(0 0 10px rgba(130, 235, 255, .22));
+}
+
+.hero__chip {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 1.05rem;
+}
+.hero__chip-img {
+  width: clamp(128px, 22vw, 156px);
+  height: auto;
+  filter:
+    drop-shadow(0 14px 22px rgba(8, 38, 72, .30))
+    drop-shadow(0 3px 6px rgba(8, 38, 72, .18));
+  transition: transform .35s var(--ease), filter .35s var(--ease);
+}
+.hero__panel:hover .hero__chip-img {
+  transform: translateY(-3px) scale(1.02);
+  filter:
+    drop-shadow(0 18px 26px rgba(8, 38, 72, .34))
+    drop-shadow(0 4px 8px rgba(8, 38, 72, .20));
+}
+
 /* ---------- Chrome-bezel glossy buttons ---------- */
 .btn {
   position: relative;

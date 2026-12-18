@@ -11,8 +11,8 @@ layout: default
       <span class="lcd-pill"><span class="lcd-dot"></span>STATUS: ONLINE</span>
     </div>
     <div class="hero__body">
-      <div class="hero__avatar" aria-hidden="true">
-        <span class="hero__avatar-glyph">{% include emoji.html name="optical-disk" size=48 loading="eager" %}</span>
+      <div class="hero__chip" aria-hidden="true">
+        <img class="hero__chip-img" src="{{ '/assets/img/hero-chip.webp' | relative_url }}" alt="" width="156" height="132" loading="eager" decoding="async">
       </div>
       <h1 class="hero__title">{{ page.hero_title | default: site.title }}</h1>
       <p class="hero__lead">{{ page.hero_lead | default: site.tagline }}</p>
