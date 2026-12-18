@@ -5,15 +5,41 @@ hero_title: "你好，我是 LeungsIp"
 hero_lead: "偏好復古未來風格，盡力去寫程式、做設計、記錄靈感。"
 arcade: true
 ---
-<section class="section" aria-labelledby="latest-posts">
-  <div class="section__head">
-    <h2 class="section__title" id="latest-posts">{% include emoji.html name="memo" size=26 %}<span>最新文章</span></h2>
-    <a class="link-more" id="home-all-posts" href="{{ '/blog/' | relative_url }}">全部文章 {% include icon.html name="arrow-right" %}</a>
-  </div>
-  <div class="card-grid">
-    {%- for post in site.posts limit: 3 %}
-      {% include post-card.html post=post %}
-    {%- endfor %}
+<section class="section" id="about-me" aria-labelledby="about-me-title">
+  <div class="about glass glass--chassis">
+    <div class="window-bar" aria-hidden="true">
+      <div class="window-bar__left">
+        <span class="window-dots"><i></i><i></i><i></i></span>
+        <span class="window-code">PROFILE // SYS.01</span>
+      </div>
+      <span class="lcd-pill"><span class="lcd-dot"></span>ACTIVE</span>
+    </div>
+    <div class="about__inner">
+      <div class="about__orb" aria-hidden="true">{% include emoji.html name="herb" size=42 %}</div>
+      <div class="about__text">
+        <h2 class="section__title section__title--plain" id="about-me-title">關於我</h2>
+        <p>我是Leungs Ip。軟件工程高級文憑畢業生。</p>
+        <p>新手程序員、Vibe Coder、新手游戲製作者。</p>
+        <ul class="tag-list">
+          <li class="tag tag--soft tag--emoji">{% include emoji.html name="globe" size=15 %}網頁開發</li>
+          <li class="tag tag--soft tag--emoji">{% include emoji.html name="palette" size=15 %}介面設計</li>
+          <li class="tag tag--soft tag--emoji">{% include emoji.html name="camera" size=15 %}攝影</li>
+          <li class="tag tag--soft tag--emoji">{% include emoji.html name="memo" size=15 %}寫作</li>
+        </ul>
+        <div class="about__links">
+          {%- assign gh_url = site.author.github_url -%}
+          {%- if gh_url == nil and site.author.github -%}
+            {%- assign gh_url = 'https://github.com/' | append: site.author.github -%}
+          {%- endif -%}
+          {%- if gh_url %}
+          <a class="btn btn--chrome" id="about-github" href="{{ gh_url }}" target="_blank" rel="me noopener">{% include icon.html name="git-branch" %}<span>GitHub</span></a>
+          {%- endif %}
+          {%- if site.author.linkedin_url %}
+          <a class="btn btn--chrome" id="about-linkedin" href="{{ site.author.linkedin_url }}" target="_blank" rel="me noopener">{% include icon.html name="briefcase-business" %}<span>LinkedIn</span></a>
+          {%- endif %}
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -43,40 +69,14 @@ arcade: true
   </div>
 </section>
 
-<section class="section" aria-labelledby="about-me">
-  <div class="about glass glass--chassis">
-    <div class="window-bar" aria-hidden="true">
-      <div class="window-bar__left">
-        <span class="window-dots"><i></i><i></i><i></i></span>
-        <span class="window-code">PROFILE // SYS.01</span>
-      </div>
-      <span class="lcd-pill"><span class="lcd-dot"></span>ACTIVE</span>
-    </div>
-    <div class="about__inner">
-      <div class="about__orb" aria-hidden="true">{% include emoji.html name="herb" size=42 %}</div>
-      <div class="about__text">
-        <h2 class="section__title section__title--plain" id="about-me">關於我</h2>
-        <p>我是Leungs Ip。軟件工程高級文憑畢業生。</p>
-        <p>新手程序員、Vibe Coder、新手游戲製作者。</p>
-        <ul class="tag-list">
-          <li class="tag tag--soft tag--emoji">{% include emoji.html name="globe" size=15 %}網頁開發</li>
-          <li class="tag tag--soft tag--emoji">{% include emoji.html name="palette" size=15 %}介面設計</li>
-          <li class="tag tag--soft tag--emoji">{% include emoji.html name="camera" size=15 %}攝影</li>
-          <li class="tag tag--soft tag--emoji">{% include emoji.html name="memo" size=15 %}寫作</li>
-        </ul>
-        <div class="about__links">
-          {%- assign gh_url = site.author.github_url -%}
-          {%- if gh_url == nil and site.author.github -%}
-            {%- assign gh_url = 'https://github.com/' | append: site.author.github -%}
-          {%- endif -%}
-          {%- if gh_url %}
-          <a class="btn btn--chrome" id="about-github" href="{{ gh_url }}" target="_blank" rel="me noopener">{% include icon.html name="git-branch" %}<span>GitHub</span></a>
-          {%- endif %}
-          {%- if site.author.linkedin_url %}
-          <a class="btn btn--chrome" id="about-linkedin" href="{{ site.author.linkedin_url }}" target="_blank" rel="me noopener">{% include icon.html name="briefcase-business" %}<span>LinkedIn</span></a>
-          {%- endif %}
-        </div>
-      </div>
-    </div>
+<section class="section" aria-labelledby="latest-posts">
+  <div class="section__head">
+    <h2 class="section__title" id="latest-posts">{% include emoji.html name="memo" size=26 %}<span>最新文章</span></h2>
+    <a class="link-more" id="home-all-posts" href="{{ '/blog/' | relative_url }}">全部文章 {% include icon.html name="arrow-right" %}</a>
+  </div>
+  <div class="card-grid">
+    {%- for post in site.posts limit: 3 %}
+      {% include post-card.html post=post %}
+    {%- endfor %}
   </div>
 </section>
